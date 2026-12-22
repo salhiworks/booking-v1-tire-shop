@@ -57,17 +57,22 @@ export function formatDuration(minutes: number): string {
   return m ? `${h} h ${m} min` : `${h} h`
 }
 
-const priceFmt = new Intl.NumberFormat(SITE.locale, {
-  style: 'currency',
-  currency: SITE.currency,
-  maximumFractionDigits: 2,
-  minimumFractionDigits: 0,
-})
+const priceFormat = (decimals: number) =>
+  new Intl.NumberFormat(SITE.locale, {
+    style: 'currency',
+    currency: SITE.currency,
+    maximumFractionDigits: decimals,
+    minimumFractionDigits: decimals,
+  })
+/** "$85" for a whole price, "$85.50" for one with cents. */
+const wholePrice = priceFormat(0)
+const centsPrice = priceFormat(2)
 
 export function formatPrice(price: number | string | null | undefined): string | null {
   if (price === null || price === undefined || price === '') return null
   const n = Number(price)
-  return Number.isFinite(n) ? priceFmt.format(n) : null
+  if (!Number.isFinite(n)) return null
+  return (Number.isInteger(n) ? wholePrice : centsPrice).format(n)
 }
 
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
