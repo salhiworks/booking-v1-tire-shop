@@ -181,10 +181,10 @@ html.dash {
   padding-left: 10px;
   border: 0 solid rgb(var(--primary));
   border-left-width: 2px;
-  font: 400 14px/1.35 'Instrument Sans', system-ui, sans-serif;
-  color: rgb(var(--rubber-muted));
+  line-height: 0;
 }
-.size-part dd b { display: block; font-weight: 600; font-size: 15px; color: rgb(var(--rubber-text)); }
+.size-part dd b, .size-part dd span { display: block; font: 400 14px/1.35 'Instrument Sans', system-ui, sans-serif; color: rgb(var(--rubber-muted)); }
+.size-part dd b { font-size: 15px; font-weight: 600; color: rgb(var(--rubber-text)); }
 .size-part.is-below dd {
   inset: calc(100% + 7px) calc(100% - var(--edge) - 2px) auto auto;
   display: flex;
@@ -196,12 +196,12 @@ html.dash {
 }
 .size-part.is-low dd { right: 0.03em; height: calc(var(--name) * 2); }
 @media (min-width: 768px) {
-  .size { --line: 8.38; --edge: 0.055em; --slash: 0.776em; font-stretch: 150%; padding-bottom: 7px; }
+  .size { --line: 8.39; --edge: 0.055em; --slash: 0.776em; font-stretch: 150%; padding-bottom: 7px; }
   .size-part.is-low::before { border-width: 0 2px 2px 0; }
   .size-part.is-low dd { inset: calc(100% + 7px) auto auto var(--edge); height: var(--name); padding: 0 0 0 10px; border-width: 0 0 0 2px; text-align: left; }
 }
 @media (min-width: 1200px) {
-  .size-part dd { font-size: 15px; }
+  .size-part dd span { font-size: 15px; }
   .size-part dd b { font-size: 17px; }
 }
 
@@ -250,12 +250,12 @@ html.dash {
 .hours-row { border-top: 1px solid rgb(var(--rubber-line)); }
 .hours-row:last-child { border-bottom: 1px solid rgb(var(--rubber-line)); }
 .hours-row th, .hours-row td { padding-block: 14px; vertical-align: middle; font-weight: 400; }
-.hours-row th .wide { font-size: clamp(17px, 5vw, 26px); }
-.hours-row td { text-align: right; font-size: clamp(15px, 4.1vw, 22px); font-weight: 600; white-space: nowrap; }
+.hours-row th .wide { font-size: clamp(14px, 4.6vw, 26px); }
+.hours-row td { text-align: right; font-size: clamp(14px, 3.9vw, 22px); font-weight: 600; }
 .hours-row.is-closed { color: rgb(var(--rubber-muted)); }
 .hours-row.is-today { background: rgb(var(--primary)); color: rgb(var(--on-primary)); }
-.hours-row.is-today th { padding-left: 12px; }
-.hours-row.is-today td { padding-right: 12px; }
+.hours-row.is-today th { padding-left: 8px; }
+.hours-row.is-today td { padding-right: 8px; }
 .hours-today { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; line-height: 1.2; }
 @media (min-width: 640px) { .hours-today { display: inline; margin: 0 0 0 12px; font-size: 16px; } }
 @media (min-width: 1024px) {

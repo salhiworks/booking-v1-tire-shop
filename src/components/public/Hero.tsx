@@ -20,7 +20,7 @@ export function Hero() {
           </h1>
           <div className="md:grid md:grid-cols-2 md:gap-x-10 xl:block">
             <p className="max-w-[34rem] text-[17px] text-rubber-text sm:text-[19px] sm:leading-relaxed">
-              Tire changes, flat repairs, rotation and alignment. Pick the job and a time, then leave the key at the desk.
+              Tire changes, flat repairs, rotation and alignment. Pick a job, then pick a time.
             </p>
             <div className="mt-5 md:mt-1 xl:mt-6">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

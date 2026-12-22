@@ -4,6 +4,9 @@ import { mapsHref, telHref } from '@/lib/links'
 import { formatDateKey } from '@/lib/time'
 import { images } from '@/data/images'
 
+/** Keeps "7:30" and "AM" on one line. */
+const together = (time: string | null) => (time ?? '').replace(' ', '\u00a0')
+
 /** The hours board (seven big rows, today on orange), the next closures, and where the shop is. All from the dashboard. */
 export function Location() {
   const { loading, known, days, closures } = useWeek()
@@ -33,7 +36,7 @@ export function Location() {
                       <span className="wide">{d.name}</span>
                       {d.isToday && <span className="hours-today">Today</span>}
                     </th>
-                    <td className="tnum">{d.open ? `${d.opens} – ${d.closes}` : 'Closed'}</td>
+                    <td className="tnum">{d.open ? `${together(d.opens)} – ${together(d.closes)}` : 'Closed'}</td>
                   </tr>
                 ))}
               </tbody>

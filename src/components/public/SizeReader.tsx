@@ -26,7 +26,7 @@ export function SizeReader() {
             </dt>
             <dd>
               <b>{p.name}</b>
-              {p.note}
+              <span>{p.note}</span>
             </dd>
           </div>
         ))}
