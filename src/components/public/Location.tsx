@@ -12,7 +12,7 @@ export function Location() {
   const { loading, known, days, closures } = useWeek()
   const { address, phone, email } = useBusinessIdentity()
   return (
-    <section id="location" aria-labelledby="location-title" className="rubber scroll-mt-16">
+    <section id="location" aria-labelledby="location-title" className="rubber scroll-mt-16 overflow-x-clip">
       <div className="wrap grid grid-cols-1 gap-x-16 gap-y-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-28">
         <div>
           <h2 id="location-title" className="h-section">
@@ -56,16 +56,7 @@ export function Location() {
             </div>
           )}
         </div>
-        <div className="flex flex-col gap-9 lg:flex-col-reverse">
-          <img
-            src={images.tires.src}
-            alt={images.tires.alt}
-            width={1200}
-            height={900}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[16/10] w-full object-cover object-[50%_60%] lg:aspect-auto lg:h-0 lg:min-h-[320px] lg:flex-1"
-          />
+        <div className="flex flex-col gap-10 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:flex">
           {!loading && (address || phone || email) && (
             <address className="not-italic">
               {address && (
@@ -94,6 +85,18 @@ export function Location() {
               </ul>
             </address>
           )}
+          {/* The photo runs to the right and bottom edges of the section. Its grey ground holds the place while it loads. */}
+          <div className="relative -mx-4 -mb-16 aspect-[16/10] bg-rubber-line sm:-mx-6 sm:-mb-20 md:ml-0 md:aspect-auto md:min-h-[360px] lg:-mb-28 lg:-mr-10 lg:min-h-[420px] lg:flex-1 2xl:mr-[calc((96rem-100vw)/2-2.5rem)]">
+            <img
+              src={images.tires.src}
+              alt={images.tires.alt}
+              width={1200}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
+            />
+          </div>
         </div>
       </div>
     </section>

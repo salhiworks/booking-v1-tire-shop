@@ -50,7 +50,7 @@ export function Services() {
               return (
                 <li key={s.id} className="board-row rubber">
                   <p className="board-min">
-                    <span className="board-num">{s.duration_minutes}</span> min
+                    <span className={`board-num ${s.duration_minutes > 99 ? 'is-long' : ''}`}>{s.duration_minutes}</span> min
                   </p>
                   <div className="board-job">
                     <h3 className="wide break-words text-[19px] leading-[1.15] sm:text-[21px] xl:text-[24px]">

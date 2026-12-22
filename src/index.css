@@ -155,27 +155,29 @@ html.dash {
   font-size: calc(100cqw / var(--line));
   margin-left: calc(var(--edge) * -1);
 }
-.size-part { position: relative; }
-.size-part.has-slash { margin-left: var(--slash); }
-.size-part dt { height: 0.72em; line-height: 0.72em; white-space: nowrap; transition: color 150ms; }
-.size-slash { position: absolute; right: 100%; }
+/* A part's box is exactly as wide as its figures, so the brackets and leaders line up with 0. */
+.size-part { position: relative; margin: 0 0.03em 0 var(--edge); }
+.size-part.has-slash { margin-left: calc(var(--slash) + var(--edge)); }
+.size-part dt { height: 0.72em; margin: 0 -0.03em 0 calc(var(--edge) * -1); line-height: 0.72em; white-space: nowrap; transition: color 150ms; }
+.size-part.has-slash dt { margin-left: calc((var(--slash) + var(--edge)) * -1); }
+.size-slash { display: inline-block; width: var(--slash); }
 .size-part:hover dt { color: rgb(var(--primary)); }
 /* The bracket across a part. */
 .size-part::before {
   content: '';
   position: absolute;
-  inset: auto 0.03em calc(100% + 7px) var(--edge);
+  inset: auto 0 calc(100% + 7px) 0;
   height: 9px;
   border: 0 solid rgb(var(--primary));
   border-width: 2px 2px 0 0;
 }
-.size-part.is-below::before { inset: calc(100% + 7px) 0.03em auto var(--edge); border-width: 0 2px 2px 0; }
+.size-part.is-below::before { inset: calc(100% + 7px) 0 auto 0; border-width: 0 2px 2px 0; }
 .size-part.is-low::before { border-width: 0 0 2px 2px; }
 /* The leader line and the name it points to. */
 .size-part dd {
   position: absolute;
   bottom: calc(100% + 7px);
-  left: var(--edge);
+  left: 0;
   width: max-content;
   height: var(--name);
   padding-left: 10px;
@@ -186,7 +188,7 @@ html.dash {
 .size-part dd b, .size-part dd span { display: block; font: 400 14px/1.35 'Instrument Sans', system-ui, sans-serif; color: rgb(var(--rubber-muted)); }
 .size-part dd b { font-size: 15px; font-weight: 600; color: rgb(var(--rubber-text)); }
 .size-part.is-below dd {
-  inset: calc(100% + 7px) calc(100% - var(--edge) - 2px) auto auto;
+  inset: calc(100% + 7px) calc(100% - 2px) auto auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -194,11 +196,11 @@ html.dash {
   border-width: 0 2px 0 0;
   text-align: right;
 }
-.size-part.is-low dd { right: 0.03em; height: calc(var(--name) * 2); }
+.size-part.is-low dd { right: 0; height: calc(var(--name) * 2); }
 @media (min-width: 768px) {
   .size { --line: 8.39; --edge: 0.055em; --slash: 0.776em; font-stretch: 150%; padding-bottom: 7px; }
   .size-part.is-low::before { border-width: 0 2px 2px 0; }
-  .size-part.is-low dd { inset: calc(100% + 7px) auto auto var(--edge); height: var(--name); padding: 0 0 0 10px; border-width: 0 0 0 2px; text-align: left; }
+  .size-part.is-low dd { inset: calc(100% + 7px) auto auto 0; height: var(--name); padding: 0 0 0 10px; border-width: 0 0 0 2px; text-align: left; }
 }
 @media (min-width: 1200px) {
   .size-part dd span { font-size: 15px; }
@@ -213,7 +215,7 @@ html.dash {
   gap: 14px 16px;
   padding: 26px 18px 18px;
 }
-.board-min { grid-column: 1 / -1; font-size: 17px; font-weight: 600; line-height: 1; }
+.board-min { grid-column: 1 / -1; white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1; }
 .board-num {
   margin-right: 0.04em;
   font-family: 'Anybody', 'Arial Black', sans-serif;
@@ -224,6 +226,8 @@ html.dash {
   letter-spacing: -0.02em;
   transition: color 150ms;
 }
+/* Three figures use the font's normal width, so "120" takes the room of "60". */
+.board-num.is-long { font-stretch: 100%; }
 .board-row:hover .board-num { color: rgb(var(--primary)); }
 .board-job { grid-column: 1 / -1; }
 /* A long name may break anywhere between words, also after a dash. */
