@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from 'react'
+
 /**
  * The sidewall reader: a real tire size, set across the full width, with a line to the name of each part.
  * It teaches one thing the shop needs: where the size is and what to copy. Change the example or the words here.
@@ -11,8 +13,21 @@ const PARTS = [
 ]
 
 export function SizeReader() {
+  const figure = useRef<HTMLElement>(null)
+
+  // Tell the CSS how wide the line is, before the first paint and whenever that changes.
+  useLayoutEffect(() => {
+    const el = figure.current
+    if (!el) return
+    const fit = () => el.style.setProperty('--fit', `${el.clientWidth}px`)
+    fit()
+    const watch = new ResizeObserver(() => requestAnimationFrame(fit))
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
+
   return (
-    <figure className="sidewall">
+    <figure ref={figure} className="sidewall">
       <dl className="size">
         {PARTS.map((p) => (
           <div key={p.part} className={`size-part ${p.place}`}>

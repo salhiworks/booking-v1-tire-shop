@@ -140,9 +140,9 @@ html.dash {
 }
 
 /* The sidewall reader: one tire size across the full width, each part bracketed and named.
-   The type size comes from the width of the line itself, so it always fits its container.
+   SizeReader.tsx measures the line into --fit, and the type size follows it, so it always fits.
    Phones use the font's normal width, which makes the figures taller; larger screens use its widest. */
-.sidewall { --name: 3.5rem; container-type: inline-size; }
+.sidewall { --name: 3.5rem; }
 .size {
   --line: 5.6; /* width of 225/65R17, in ems */
   --edge: 0.04em; /* the space a figure keeps on its own left side */
@@ -152,7 +152,7 @@ html.dash {
   font-family: 'Anybody', 'Arial Black', sans-serif;
   font-stretch: 100%;
   font-weight: 800;
-  font-size: calc(100cqw / var(--line));
+  font-size: calc((var(--fit, 100vw - 2rem)) / var(--line));
   margin-left: calc(var(--edge) * -1);
 }
 /* A part's box is exactly as wide as its figures, so the brackets and leaders line up with 0. */
