@@ -12,8 +12,8 @@ export function Hero() {
   const status = todayStatus(hours, blocked, timeZone)
   return (
     <section id="top" aria-labelledby="hero-title" className="rubber scroll-mt-24">
-      <div className="wrap pb-9 pt-9 sm:pt-12 lg:pb-12 lg:pt-14">
-        <div className="grid grid-cols-1 gap-x-12 gap-y-5 md:gap-y-7 xl:grid-cols-[minmax(0,1fr)_27.5rem] xl:items-end">
+      <div className="wrap pb-8 pt-7 sm:pt-12 lg:pb-12 lg:pt-14">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-4 md:gap-y-7 xl:grid-cols-[minmax(0,1fr)_27.5rem] xl:items-end">
           <h1 id="hero-title" className="wide text-[clamp(30px,9.6vw,56px)] leading-[1.02] lg:text-[68px] xl:text-[clamp(54px,5.2vw-12px,72px)]">
             <span className="block">Tire work.</span>
             <span className="block">Time and price up front.</span>
@@ -47,7 +47,7 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <div className="mt-6 lg:mt-8">
+        <div className="mt-5 lg:mt-8">
           <SizeReader />
         </div>
       </div>

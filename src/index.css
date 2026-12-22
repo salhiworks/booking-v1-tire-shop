@@ -115,7 +115,7 @@ html.dash {
   .bk-step.is-current { @apply bg-ink; }
   .bk-step.is-current span { @apply text-rubber-text; }
   .bk-step-in { @apply flex min-h-[56px] items-center gap-1.5 px-2.5 py-2 sm:min-h-[64px] sm:gap-3 sm:px-6; }
-  .bk-step-no { @apply hidden text-ink-muted sm:block; font-stretch: 150%; font-family: Anybody, 'Arial Black', sans-serif; font-weight: 800; font-size: 20px; line-height: 1; }
+  .bk-step-no { @apply hidden text-ink-muted sm:block; font-stretch: 150%; font-family: Anybody, 'Arial Black', sans-serif; font-weight: 800; font-size: 20px; line-height: 1; position: relative; top: 0.08em; }
   .bk-step-no.is-done { @apply text-ink min-[360px]:block; }
   .bk-step-title { @apply wide; font-size: clamp(20px, 6.1vw, 28px); text-wrap: balance; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2; }
@@ -249,7 +249,7 @@ html.dash {
 /* The hours board. */
 .hours-row { border-top: 1px solid rgb(var(--rubber-line)); }
 .hours-row:last-child { border-bottom: 1px solid rgb(var(--rubber-line)); }
-.hours-row th, .hours-row td { padding-block: 14px; vertical-align: middle; font-weight: 400; }
+.hours-row th, .hours-row td { padding-block: 14px; vertical-align: baseline; font-weight: 400; }
 .hours-row th .wide { font-size: clamp(14px, 4.6vw, 26px); }
 .hours-row td { text-align: right; font-size: clamp(14px, 3.9vw, 22px); font-weight: 600; }
 .hours-row.is-closed { color: rgb(var(--rubber-muted)); }
@@ -264,8 +264,12 @@ html.dash {
   .hours-row.is-today td { padding-right: 20px; }
 }
 
-/* The footer's top edge: tread lugs seen from the side. */
-.lugs { height: 16px; background: repeating-linear-gradient(112deg, rgb(var(--rubber)) 0 58px, transparent 58px 65px, rgb(var(--rubber)) 65px 103px, transparent 103px 110px); }
+/* The footer's top edge: a tire's shoulder blocks, uneven like the real ones (that is what keeps a tire quiet). */
+.lugs {
+  --b: rgb(var(--rubber));
+  height: 12px;
+  background: repeating-linear-gradient(90deg, var(--b) 0 62px, transparent 62px 66px, var(--b) 66px 112px, transparent 112px 116px, var(--b) 116px 170px, transparent 170px 174px);
+}
 
 /* Numbers, minutes, prices and times line up. */
 .tnum { font-variant-numeric: tabular-nums; }
