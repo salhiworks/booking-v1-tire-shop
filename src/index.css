@@ -51,6 +51,7 @@ html.dash {
     font-size: 17px;
     line-height: 1.6;
   }
+  html:not(.dash) p { text-wrap: pretty; }
   h1, h2, h3, h4 {
     @apply font-display text-ink;
     line-height: 1.12;
@@ -78,7 +79,7 @@ html.dash {
 
   /* Sidewall lettering: Anybody at its widest setting. Used by every heading on the public site. */
   .wide { @apply font-display; font-stretch: 150%; font-weight: 800; letter-spacing: -0.005em; line-height: 1.08; }
-  .h-section { @apply wide; font-size: clamp(25px, 8vw, 54px); }
+  .h-section { @apply wide; font-size: clamp(25px, 8vw, 54px); text-wrap: balance; }
 
   /* A rubber-black surface. Focus rings turn white on it. */
   .rubber { --focus: 255 255 255; @apply bg-rubber text-rubber-text; }
@@ -109,21 +110,21 @@ html.dash {
   .bk-title { @apply h-section; }
   .bk-intro { @apply mt-4 text-[17px] text-ink-muted sm:text-[19px]; }
   .bk-card { @apply border-2 border-ink bg-paper p-[18px] sm:p-8 lg:p-10; }
-  .bk-steps { @apply -mx-[18px] -mt-[18px] mb-7 grid grid-cols-3 border-b-2 border-ink sm:-mx-8 sm:-mt-8 sm:mb-9 lg:-mx-10 lg:-mt-10; }
+  .bk-steps { @apply -mx-[18px] -mt-[18px] mb-7 grid grid-cols-[1.4fr_1fr_1fr] border-b-2 border-ink sm:-mx-8 sm:-mt-8 sm:mb-9 sm:grid-cols-3 lg:-mx-10 lg:-mt-10; }
   .bk-step { @apply border-l border-line first:border-l-0; }
   .bk-step.is-current { @apply bg-ink; }
   .bk-step.is-current span { @apply text-rubber-text; }
-  .bk-step-in { @apply flex min-h-[56px] items-center gap-2 px-3 py-2 sm:min-h-[64px] sm:gap-3 sm:px-6; }
+  .bk-step-in { @apply flex min-h-[56px] items-center gap-1.5 px-2.5 py-2 sm:min-h-[64px] sm:gap-3 sm:px-6; }
   .bk-step-no { @apply hidden text-ink-muted sm:block; font-stretch: 150%; font-family: Anybody, 'Arial Black', sans-serif; font-weight: 800; font-size: 20px; line-height: 1; }
-  .bk-step-no.is-done { @apply block text-ink; }
-  .bk-step-title { @apply wide; font-size: clamp(20px, 6.1vw, 30px); }
+  .bk-step-no.is-done { @apply text-ink min-[360px]:block; }
+  .bk-step-title { @apply wide; font-size: clamp(20px, 6.1vw, 28px); text-wrap: balance; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2; }
   .bk-choice { @apply grid min-h-[80px] grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-[2px] border border-control bg-paper p-4 text-left transition-colors duration-150 hover:border-focus; }
   .bk-choice > :first-child { @apply hidden; }
   .bk-radio { @apply mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
   .bk-radio.is-on { @apply border-focus; }
   .bk-radio.is-on::after { content: ''; @apply h-3 w-3 rounded-full bg-focus; }
-  .bk-day { @apply flex min-h-[84px] w-[68px] shrink-0 snap-start flex-col items-center justify-center rounded-[2px] border border-control bg-paper text-center text-ink transition-colors duration-150 hover:border-focus; }
+  .bk-day { scroll-margin-left: 4px; @apply flex min-h-[84px] w-[68px] shrink-0 snap-start flex-col items-center justify-center rounded-[2px] border border-control bg-paper text-center text-ink transition-colors duration-150 hover:border-focus; }
   .bk-day .tnum { @apply font-semibold; }
   .bk-day.is-full { @apply cursor-not-allowed border-dashed border-line bg-transparent text-ink-soft; }
   .bk-time { @apply min-h-[50px] whitespace-nowrap rounded-[2px] border border-control bg-paper px-0.5 text-[14px] font-semibold text-ink transition-colors duration-150 hover:border-focus min-[360px]:px-1 min-[360px]:text-[15px]; }
@@ -143,14 +144,16 @@ html.dash {
    Phones use the font's normal width, which makes the figures taller; larger screens use its widest. */
 .sidewall { --name: 3.5rem; container-type: inline-size; }
 .size {
-  --line: 5.67; /* width of 225/65R17, in ems */
+  --line: 5.6; /* width of 225/65R17, in ems */
+  --edge: 0.04em; /* the space a figure keeps on its own left side */
   --slash: 0.516em; /* width of the slash */
   display: flex;
-  padding: calc(var(--name) + 7px) 0 calc(var(--name) * 2 + 7px);
+  padding: calc(var(--name) + 7px) 0 calc(var(--name) * 2 + 1.75rem);
   font-family: 'Anybody', 'Arial Black', sans-serif;
   font-stretch: 100%;
   font-weight: 800;
   font-size: calc(100cqw / var(--line));
+  margin-left: calc(var(--edge) * -1);
 }
 .size-part { position: relative; }
 .size-part.has-slash { margin-left: var(--slash); }
@@ -161,17 +164,18 @@ html.dash {
 .size-part::before {
   content: '';
   position: absolute;
-  inset: auto 0.05em calc(100% + 7px) 0;
+  inset: auto 0.03em calc(100% + 7px) var(--edge);
   height: 9px;
   border: 0 solid rgb(var(--primary));
   border-width: 2px 2px 0 0;
 }
-.size-part.is-below::before { inset: calc(100% + 7px) 0.05em auto 0; border-width: 0 0 2px; }
+.size-part.is-below::before { inset: calc(100% + 7px) 0.03em auto var(--edge); border-width: 0 2px 2px 0; }
+.size-part.is-low::before { border-width: 0 0 2px 2px; }
 /* The leader line and the name it points to. */
 .size-part dd {
   position: absolute;
   bottom: calc(100% + 7px);
-  left: 0;
+  left: var(--edge);
   width: max-content;
   height: var(--name);
   padding-left: 10px;
@@ -182,7 +186,7 @@ html.dash {
 }
 .size-part dd b { display: block; font-weight: 600; font-size: 15px; color: rgb(var(--rubber-text)); }
 .size-part.is-below dd {
-  inset: calc(100% + 7px) 0.05em auto auto;
+  inset: calc(100% + 7px) calc(100% - var(--edge) - 2px) auto auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -190,10 +194,11 @@ html.dash {
   border-width: 0 2px 0 0;
   text-align: right;
 }
-.size-part.is-low dd { height: calc(var(--name) * 2); }
+.size-part.is-low dd { right: 0.03em; height: calc(var(--name) * 2); }
 @media (min-width: 768px) {
-  .size { --line: 8.47; --slash: 0.776em; font-stretch: 150%; padding-bottom: 7px; }
-  .size-part.is-low dd { inset: calc(100% + 7px) auto auto 0; height: var(--name); padding: 0 0 0 10px; border-width: 0 0 0 2px; text-align: left; }
+  .size { --line: 8.38; --edge: 0.055em; --slash: 0.776em; font-stretch: 150%; padding-bottom: 7px; }
+  .size-part.is-low::before { border-width: 0 2px 2px 0; }
+  .size-part.is-low dd { inset: calc(100% + 7px) auto auto var(--edge); height: var(--name); padding: 0 0 0 10px; border-width: 0 0 0 2px; text-align: left; }
 }
 @media (min-width: 1200px) {
   .size-part dd { font-size: 15px; }
@@ -206,7 +211,7 @@ html.dash {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px 16px;
-  padding: 20px 18px 18px;
+  padding: 26px 18px 18px;
 }
 .board-min { grid-column: 1 / -1; font-size: 17px; font-weight: 600; line-height: 1; }
 .board-num {
@@ -251,7 +256,8 @@ html.dash {
 .hours-row.is-today { background: rgb(var(--primary)); color: rgb(var(--on-primary)); }
 .hours-row.is-today th { padding-left: 12px; }
 .hours-row.is-today td { padding-right: 12px; }
-.hours-today { margin-left: 12px; font-size: 15px; font-weight: 600; }
+.hours-today { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; line-height: 1.2; }
+@media (min-width: 640px) { .hours-today { display: inline; margin: 0 0 0 12px; font-size: 16px; } }
 @media (min-width: 1024px) {
   .hours-row th, .hours-row td { padding-block: 17px; }
   .hours-row.is-today th { padding-left: 20px; }
@@ -259,7 +265,7 @@ html.dash {
 }
 
 /* The footer's top edge: tread lugs seen from the side. */
-.lugs { height: 14px; background: repeating-linear-gradient(90deg, rgb(var(--rubber)) 0 54px, transparent 54px 64px); }
+.lugs { height: 16px; background: repeating-linear-gradient(112deg, rgb(var(--rubber)) 0 58px, transparent 58px 65px, rgb(var(--rubber)) 65px 103px, transparent 103px 110px); }
 
 /* Numbers, minutes, prices and times line up. */
 .tnum { font-variant-numeric: tabular-nums; }

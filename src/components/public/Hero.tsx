@@ -13,17 +13,18 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="rubber scroll-mt-24">
       <div className="wrap pb-9 pt-9 sm:pt-12 lg:pb-12 lg:pt-14">
-        <div className="grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-end">
-          <h1 id="hero-title" className="wide text-[clamp(30px,9.6vw,64px)] leading-[1.02]">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-5 md:gap-y-7 xl:grid-cols-[minmax(0,1fr)_27.5rem] xl:items-end">
+          <h1 id="hero-title" className="wide text-[clamp(30px,9.6vw,56px)] leading-[1.02] lg:text-[68px] xl:text-[clamp(54px,5.2vw-12px,72px)]">
             <span className="block">Tire work.</span>
             <span className="block">Time and price up front.</span>
           </h1>
-          <div>
+          <div className="md:grid md:grid-cols-2 md:gap-x-10 xl:block">
             <p className="max-w-[34rem] text-[17px] text-rubber-text sm:text-[19px] sm:leading-relaxed">
               Tire changes, flat repairs, rotation and alignment. Pick the job and a time, then leave the key at the desk.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a
+            <div className="mt-5 md:mt-1 xl:mt-6">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a
                 href="#book"
                 onClick={(e) => {
                   const book = document.getElementById('book')
@@ -40,9 +41,10 @@ export function Hero() {
                   Call {phone}
                 </a>
               )}
+              </div>
+              {/* The line keeps its height while the hours load, so nothing below it moves. */}
+              <p className="tnum mt-1 min-h-[1.6em] text-[16px] text-rubber-muted sm:mt-3">{status}</p>
             </div>
-            {/* The line keeps its height while the hours load, so nothing below it moves. */}
-            <p className="tnum mt-1 min-h-[1.6em] text-[16px] text-rubber-muted sm:mt-3">{status}</p>
           </div>
         </div>
         <div className="mt-6 lg:mt-8">

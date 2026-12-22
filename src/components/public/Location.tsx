@@ -53,7 +53,7 @@ export function Location() {
             </div>
           )}
         </div>
-        <div className="flex flex-col gap-9 lg:flex-col-reverse lg:justify-end">
+        <div className="flex flex-col gap-9 lg:flex-col-reverse">
           <img
             src={images.tires.src}
             alt={images.tires.alt}
@@ -61,7 +61,7 @@ export function Location() {
             height={900}
             loading="lazy"
             decoding="async"
-            className="aspect-[16/10] w-full object-cover object-[50%_60%] lg:aspect-[4/3]"
+            className="aspect-[16/10] w-full object-cover object-[50%_60%] lg:aspect-auto lg:h-0 lg:min-h-[320px] lg:flex-1"
           />
           {!loading && (address || phone || email) && (
             <address className="not-italic">
