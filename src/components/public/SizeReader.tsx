@@ -31,7 +31,7 @@ export function SizeReader() {
           </div>
         ))}
       </dl>
-      <figcaption className="text-[17px] leading-relaxed text-rubber-text md:min-h-[4.25rem] md:max-w-[19rem] md:pt-3 lg:max-w-[26rem] xl:text-[18px]">
+      <figcaption className="text-[17px] leading-relaxed text-rubber-text md:min-h-[4.25rem] md:max-w-[20rem] md:pt-3 lg:max-w-[26rem] xl:text-[18px]">
         <span className="sr-only">How to read a tire size, for example {SIZE}. </span>
         Yours is molded into the sidewall of the tire. Copy it into the notes when you book.
       </figcaption>

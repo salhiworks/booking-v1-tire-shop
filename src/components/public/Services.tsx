@@ -18,7 +18,7 @@ export function Services() {
           <h2 id="services-title" className="h-section">
             How long, how much
           </h2>
-          <p className="max-w-[34rem] text-[17px] text-ink-muted sm:text-[19px] sm:leading-relaxed">
+          <p className="max-w-[34rem] text-[17px] text-ink-muted md:max-w-none sm:text-[19px] sm:leading-relaxed">
             Minutes are time in the shop. Prices are for the work, not the tires.
           </p>
         </div>

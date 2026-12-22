@@ -51,7 +51,7 @@ html.dash {
     font-size: 17px;
     line-height: 1.6;
   }
-  html:not(.dash) p { text-wrap: pretty; }
+  html:not(.dash) :is(p, figcaption) { text-wrap: pretty; }
   h1, h2, h3, h4 {
     @apply font-display text-ink;
     line-height: 1.12;
@@ -266,13 +266,6 @@ html.dash {
   .hours-row th, .hours-row td { padding-block: 17px; }
   .hours-row.is-today th { padding-left: 20px; }
   .hours-row.is-today td { padding-right: 20px; }
-}
-
-/* The footer's top edge: a tire's shoulder blocks, uneven like the real ones (that is what keeps a tire quiet). */
-.lugs {
-  --b: rgb(var(--rubber));
-  height: 12px;
-  background: repeating-linear-gradient(90deg, var(--b) 0 62px, transparent 62px 66px, var(--b) 66px 112px, transparent 112px 116px, var(--b) 116px 170px, transparent 170px 174px);
 }
 
 /* Numbers, minutes, prices and times line up. */
