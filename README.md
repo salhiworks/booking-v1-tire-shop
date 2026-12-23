@@ -72,7 +72,7 @@ The database is the source of truth; the website follows the same rules.
 
 | What | Where |
 | --- | --- |
-| Business name, phone, email, address, time zone, slot interval, notice | Dashboard → **Business settings** (the name field is labelled **Business name**) |
+| Business name, phone, email, address, time zone, slot interval, notice | Dashboard → **Business settings** (the name field is labeled **Business name**) |
 | Services, prices, lengths | Dashboard → **Services** (Tire Inspection is listed first, then the others) |
 | Opening hours and closed days | Dashboard → **Business hours** and **Blocked dates** |
 | Photos | `public/images` and `src/data/images.ts` |
